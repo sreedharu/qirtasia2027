@@ -8,7 +8,7 @@ Official website for the 6th Asian Quantitative Infrared Thermography Conference
 - **Venue:** Marina Bay Sands (Sands Expo & Convention Centre, Level 4), Singapore
 - **Registration Fee:** Regular from USD 650 (early bird) / Student from USD 450 (early bird) — see `pages/register.html` for the full tiered pricing
 - **Organiser:** Nondestructive Testing Society of Singapore (NDTSS)
-- **Supporter:** Institute of Materials Research and Engineering, A*STAR (A*STAR IMRE)
+- **Supporter:** Agency for Science, Technology and Research (A*STAR)
 - **Co-located with:** SINCE 2027 conference and exhibition
 - **Website:** qirtasia2027.com
 
