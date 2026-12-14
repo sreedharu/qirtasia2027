@@ -1,434 +1,574 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Registration — QIRT Asia 2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
-<script src="../js/mobile-nav.js" defer></script>
-<style>
-:root {
-  --reg-header-font: 'Chakra Petch', sans-serif;
-  --reg-body-font: 'Manrope', sans-serif;
-}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration — QIRT Asia 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../js/mobile-nav.js" defer></script>
+  <style>
+    :root {
+      --reg-header-font: 'Chakra Petch', sans-serif;
+      --reg-body-font: 'Manrope', sans-serif;
+    }
 
-/* Hero banner — gradient banner + centered uppercase title, matching the ICILSM 2026 reference */
-.page-hero {
-  padding: 170px 0 90px;
-  background: var(--thermal-gradient);
-  text-align: center;
-  position: relative;
-}
-.page-hero .wrap { position: relative; z-index: 1; }
-.page-hero .crumb {
-  font-family: var(--reg-body-font); font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
-  color: rgba(255,255,255,0.75); margin-bottom: 18px;
-}
-.page-hero .crumb a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.page-hero h1 {
-  font-family: var(--reg-header-font);
-  font-size: clamp(40px, 6vw, 64px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #fff;
-}
-.page-hero h1 em { font-style: normal; font-weight: 700; }
-.page-hero .lede {
-  font-family: var(--reg-body-font);
-  max-width: 56ch;
-  margin: 24px auto 0;
-  color: rgba(255,255,255,0.85);
-}
+    /* Hero banner — gradient banner + centered uppercase title, matching the ICILSM 2026 reference */
+    .page-hero {
+      padding: 170px 0 90px;
+      background: var(--thermal-gradient);
+      text-align: center;
+      position: relative;
+    }
 
-/* Fees table */
-.fees-section { padding: 80px 0; }
-.fees-section h2 {
-  font-family: var(--reg-header-font) !important;
-  text-align: center;
-  width: 100%;
-  font-weight: 700 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-.fees-section h2 em { font-style: normal; }
-.fees-section > .wrap > div:first-child { flex-direction: column; align-items: center !important; gap: 8px; margin-bottom: 32px !important; }
-.fees-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 32px;
-  font-family: var(--reg-body-font);
-}
-.fees-table th {
-  text-align: center;
-  font-family: var(--reg-header-font);
-  font-size: 14px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #fff;
-  font-weight: 600;
-  padding: 16px;
-  background: var(--thermal-4);
-}
-.fees-table th:first-child { text-align: left; }
-.fees-table td:last-child { text-align: center; }
-.fees-table tbody tr:nth-child(odd) td { background: var(--paper-2); }
-.fees-table tbody tr:nth-child(even) td { background: var(--paper); }
-.fees-table td {
-  padding: 18px 16px;
-  transition: background 200ms;
-}
-.fees-table .fee-category {
-  font-family: var(--reg-body-font);
-  font-size: 15px;
-  font-weight: 700;
-}
-.fees-table .fee-deadline {
-  font-size: 13px;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-}
-.fees-table .fee-amount {
-  font-family: var(--reg-header-font);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-}
-.fees-table .fee-amount .ccy {
-  font-family: var(--reg-body-font);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink-3);
-  margin-right: 6px;
-  letter-spacing: 0.05em;
-}
-.fees-table tr.group-start td { border-top: 2px solid #fff; }
+    .page-hero .wrap {
+      position: relative;
+      z-index: 1;
+    }
 
-/* Registration CTA panel */
-.reg-cta {
-  max-width: 720px;
-  margin: 0 auto;
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  padding: 64px 56px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.reg-cta::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--thermal-gradient);
-}
-.reg-cta .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--reg-body-font);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  background: var(--paper-2);
-  border: 1px solid var(--rule);
-  padding: 6px 14px;
-  margin-bottom: 24px;
-}
-.reg-cta .badge svg { width: 13px; height: 13px; }
-.reg-cta h3 {
-  font-family: var(--reg-header-font);
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-.reg-cta h3 em { font-style: normal; font-weight: 700; }
-.reg-cta p {
-  font-family: var(--reg-body-font);
-  font-size: 16px;
-  color: var(--ink-2);
-  max-width: 48ch;
-  margin: 0 auto 32px;
-  line-height: 1.6;
-}
-.reg-cta .fine-print {
-  margin-top: 28px;
-  font-family: var(--reg-body-font);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  color: var(--ink-3);
-}
-.form-section .eyebrow, .form-section h2 {
-  font-family: var(--reg-header-font) !important;
-}
-.form-section h2 { font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.02em; }
-.form-section h2 em { font-style: normal; }
+    .page-hero .crumb {
+      font-family: var(--reg-body-font);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 18px;
+    }
 
-/* Cancellation & refund policy */
-.policy-section { padding: 80px 0; }
-.policy-section h2 {
-  font-family: var(--reg-header-font);
-  text-align: center;
-  font-size: clamp(26px, 3.2vw, 36px);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  margin-bottom: 40px;
-}
-.policy-body {
-  max-width: 760px;
-  margin: 0 auto;
-  font-family: var(--reg-body-font);
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--ink-2);
-}
-.policy-list {
-  counter-reset: policy-item;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.policy-list > li {
-  counter-increment: policy-item;
-  position: relative;
-  padding: 18px 0 18px 52px;
-  border-top: 1px solid var(--rule);
-}
-.policy-list > li:last-child { border-bottom: 1px solid var(--rule); }
-.policy-list > li::before {
-  content: counter(policy-item);
-  position: absolute;
-  left: 0; top: 18px;
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  background: var(--thermal-gradient);
-  color: #fff;
-  font-family: var(--reg-header-font);
-  font-weight: 700;
-  font-size: 13px;
-  display: flex; align-items: center; justify-content: center;
-}
-.policy-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.policy-body strong { color: var(--ink); font-weight: 700; }
+    .page-hero .crumb a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
-@media (max-width: 800px) {
-  .policy-list > li { padding-left: 44px; }
-  .page-hero { padding: 110px 0 60px; }
-  .fees-table .fee-amount { font-size: 17px; }
-  .fees-table td, .fees-table th { padding: 12px 8px; }
-  .reg-cta { padding: 40px 24px; }
-}
-</style>
+    .page-hero h1 {
+      font-family: var(--reg-header-font);
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .page-hero h1 em {
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .page-hero .lede {
+      font-family: var(--reg-body-font);
+      max-width: 56ch;
+      margin: 24px auto 0;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Fees table */
+    .fees-section {
+      padding: 80px 0;
+    }
+
+    .fees-section h2 {
+      font-family: var(--reg-header-font) !important;
+      text-align: center;
+      width: 100%;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .fees-section h2 em {
+      font-style: normal;
+    }
+
+    .fees-section>.wrap>div:first-child {
+      flex-direction: column;
+      align-items: center !important;
+      gap: 8px;
+      margin-bottom: 32px !important;
+    }
+
+    .fees-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 32px;
+      font-family: var(--reg-body-font);
+    }
+
+    .fees-table th {
+      text-align: center;
+      font-family: var(--reg-header-font);
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #fff;
+      font-weight: 600;
+      padding: 16px;
+      background: var(--thermal-4);
+    }
+
+    .fees-table th:first-child {
+      text-align: left;
+    }
+
+    .fees-table td:last-child {
+      text-align: center;
+    }
+
+    .fees-table tbody tr:nth-child(odd) td {
+      background: var(--paper-2);
+    }
+
+    .fees-table tbody tr:nth-child(even) td {
+      background: var(--paper);
+    }
+
+    .fees-table td {
+      padding: 18px 16px;
+      transition: background 200ms;
+    }
+
+    .fees-table .fee-category {
+      font-family: var(--reg-body-font);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .fees-table .fee-deadline {
+      font-size: 13px;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fees-table .fee-amount {
+      font-family: var(--reg-header-font);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fees-table .fee-amount .ccy {
+      font-family: var(--reg-body-font);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-right: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .fees-table tr.group-start td {
+      border-top: 2px solid #fff;
+    }
+
+    /* Registration CTA panel */
+    .reg-cta {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 64px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reg-cta::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--thermal-gradient);
+    }
+
+    .reg-cta .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--reg-body-font);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      padding: 6px 14px;
+      margin-bottom: 24px;
+    }
+
+    .reg-cta .badge svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .reg-cta h3 {
+      font-family: var(--reg-header-font);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .reg-cta h3 em {
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .reg-cta p {
+      font-family: var(--reg-body-font);
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 48ch;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .reg-cta .fine-print {
+      margin-top: 28px;
+      font-family: var(--reg-body-font);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink-3);
+    }
+
+    .form-section .eyebrow,
+    .form-section h2 {
+      font-family: var(--reg-header-font) !important;
+    }
+
+    .form-section h2 {
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .form-section h2 em {
+      font-style: normal;
+    }
+
+    /* Cancellation & refund policy */
+    .policy-section {
+      padding: 80px 0;
+    }
+
+    .policy-section h2 {
+      font-family: var(--reg-header-font);
+      text-align: center;
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 40px;
+    }
+
+    .policy-body {
+      max-width: 760px;
+      margin: 0 auto;
+      font-family: var(--reg-body-font);
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+
+    .policy-list {
+      counter-reset: policy-item;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .policy-list>li {
+      counter-increment: policy-item;
+      position: relative;
+      padding: 18px 0 18px 52px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .policy-list>li:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .policy-list>li::before {
+      content: counter(policy-item);
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--thermal-gradient);
+      color: #fff;
+      font-family: var(--reg-header-font);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .policy-body a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .policy-body strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (max-width: 800px) {
+      .policy-list>li {
+        padding-left: 44px;
+      }
+
+      .page-hero {
+        padding: 110px 0 60px;
+      }
+
+      .fees-table .fee-amount {
+        font-size: 17px;
+      }
+
+      .fees-table td,
+      .fees-table th {
+        padding: 12px 8px;
+      }
+
+      .reg-cta {
+        padding: 40px 24px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="../index.html">
-      <img src="../assets/qirtasia-logo.png" alt="QIRT Asia 2027">
-      <div class="brand-meta">
-        <strong>QIRT Asia 2027</strong>
-        <span>Singapore · 07–10 March</span>
-      </div>
-    </a>
-    <nav class="nav">
-      <div class="nav-group">
-        <div class="nav-group-head">
-          <a href="../index.html#about">About</a>
-          <button type="button" class="caret" aria-label="Toggle About menu">▾</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/qirtasia-logo.png" alt="QIRT Asia 2027">
+        <div class="brand-meta">
+          <strong>QIRT Asia 2027</strong>
+          <span>Singapore · 07–10 March</span>
         </div>
-        <div class="dropdown">
-          <a href="../index.html#dates">Key dates</a>
-          <a href="committee.html">Committee</a>
-          <a href="keynote.html">Keynote speaker</a>
+      </a>
+      <nav class="nav">
+        <div class="nav-group">
+          <div class="nav-group-head">
+            <a href="../index.html#about">About</a>
+            <button type="button" class="caret" aria-label="Toggle About menu">▾</button>
+          </div>
+          <div class="dropdown">
+            <a href="../index.html#dates">Key dates</a>
+            <a href="committee.html">Committee</a>
+            <a href="keynote.html">Keynote speaker</a>
+          </div>
         </div>
-      </div>
-      <a href="submission.html">Submission</a>
-      <div class="nav-group">
-        <div class="nav-group-head">
-          <a href="program.html">Programme</a>
-          <button type="button" class="caret" aria-label="Toggle Programme menu">▾</button>
+        <a href="submission.html">Submission</a>
+        <div class="nav-group">
+          <div class="nav-group-head">
+            <a href="program.html">Programme</a>
+            <button type="button" class="caret" aria-label="Toggle Programme menu">▾</button>
+          </div>
+          <div class="dropdown">
+            <a href="program.html">Programme</a>
+            <a href="short-course.html">Short course</a>
+          </div>
         </div>
-        <div class="dropdown">
-          <a href="program.html">Programme</a>
-          <a href="short-course.html">Short course</a>
+        <div class="nav-group">
+          <div class="nav-group-head">
+            <a href="register.html" class="active">Registration</a>
+            <button type="button" class="caret" aria-label="Toggle Registration menu">▾</button>
+          </div>
+          <div class="dropdown">
+            <a href="register.html" class="active">Registration</a>
+            <a href="scam-alert.html">Phishing &amp; scam alert</a>
+          </div>
         </div>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-head">
-          <a href="register.html" class="active">Registration</a>
-          <button type="button" class="caret" aria-label="Toggle Registration menu">▾</button>
+        <div class="nav-group">
+          <div class="nav-group-head">
+            <a href="venue.html">Venue</a>
+            <button type="button" class="caret" aria-label="Toggle Venue menu">▾</button>
+          </div>
+          <div class="dropdown">
+            <a href="venue.html#accommodation">Accommodation</a>
+            <a href="venue.html#travel-singapore">Travelling to Singapore</a>
+          </div>
         </div>
-        <div class="dropdown">
-          <a href="register.html" class="active">Registration</a>
-          <a href="scam-alert.html">Phishing &amp; scam alert</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <div class="nav-group-head">
-          <a href="venue.html">Venue</a>
-          <button type="button" class="caret" aria-label="Toggle Venue menu">▾</button>
-        </div>
-        <div class="dropdown">
-          <a href="venue.html#accommodation">Accommodation</a>
-          <a href="venue.html#travel-singapore">Travelling to Singapore</a>
-        </div>
-      </div>
-      <a href="exhibitors.html">Exhibitors</a>
-      <a href="news.html">News</a>
-      <a href="contacts.html">Contact</a>
-    </nav>
-    <div class="top-cta">
-      <span>Early rate open</span>
-    </div>
-  </div>
-</header>
-
-<section class="page-hero">
-  <div class="wrap">
-    <div class="crumb"><a class="inline" href="../index.html">Home</a> &nbsp;/&nbsp; Registration</div>
-    <h1>Register for<br>the <em>conference.</em></h1>
-    <p class="lede" style="margin-top: 24px;">Early-bird rates available until 31 December 2026. Registration includes the welcome reception, conference dinner, and lunches &amp; coffee breaks. Accommodation is not included.</p>
-  </div>
-</section>
-
-<!-- FEES -->
-<section class="fees-section">
-  <div class="wrap">
-    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
-      <h2 style="font-family: var(--font-display); font-size: 40px; font-weight: 500; letter-spacing: -0.015em;">Conference <em style="font-style:italic;font-weight:400;">fees.</em></h2>
-      <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; color: var(--ink-3); text-transform: uppercase;">All prices in USD</span>
-    </div>
-
-    <div style="overflow-x: auto;" class="reveal">
-      <table class="fees-table">
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Deadline</th>
-            <th>USD</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="group-start">
-            <td class="fee-category">Regular — Early Bird</td>
-            <td class="fee-deadline">31 Dec 2026</td>
-            <td class="fee-amount"><span class="ccy">USD</span>650</td>
-          </tr>
-          <tr>
-            <td class="fee-category">Regular — Standard</td>
-            <td class="fee-deadline">15 Feb 2027</td>
-            <td class="fee-amount"><span class="ccy">USD</span>700</td>
-          </tr>
-          <tr>
-            <td class="fee-category">Regular — Late / On-site</td>
-            <td class="fee-deadline">At desk</td>
-            <td class="fee-amount"><span class="ccy">USD</span>900</td>
-          </tr>
-          <tr class="group-start">
-            <td class="fee-category">Student — Early Bird</td>
-            <td class="fee-deadline">31 Dec 2026</td>
-            <td class="fee-amount"><span class="ccy">USD</span>450</td>
-          </tr>
-          <tr>
-            <td class="fee-category">Student — Standard</td>
-            <td class="fee-deadline">15 Feb 2027</td>
-            <td class="fee-amount"><span class="ccy">USD</span>500</td>
-          </tr>
-          <tr class="group-start">
-            <td class="fee-category">Accompanying Person</td>
-            <td class="fee-deadline">31 Dec 2026</td>
-            <td class="fee-amount"><span class="ccy">USD</span>150</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--ink-3); margin-top: 24px;">
-      QIRT short course (7 Mar 2027) — USD 300, separate registration required.
-    </p>
-  </div>
-</section>
-
-<!-- REGISTER -->
-<section class="form-section" id="register-form" style="background: var(--paper-2); padding: 100px 0; border-top: 1px solid var(--rule);">
-  <div class="wrap">
-    <div style="text-align: center; margin-bottom: 48px;">
-      <span class="eyebrow">Registration</span>
-      <h2 style="font-family: var(--font-display); font-size: 48px; font-weight: 500; margin-top: 16px; letter-spacing: -0.015em;">Reserve your <em style="font-style:italic;font-weight:400;">place.</em></h2>
-    </div>
-
-    <div class="reg-cta reveal">
-      <span class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21 7.5 13.5 2 9h7z"/></svg>
-        Securely processed by our conference management partner
-      </span>
-      <h3>Registration &amp; payment<br><em>handled off-site.</em></h3>
-      <p>To keep your payment details safe, registration and payment for QIRT Asia 2027 are handled entirely by our professional conference management partner — this website never collects or stores card information.</p>
-      <a href="https://www.since2027.org/event-details/6th-asian-quantitative-infrared-thermography-conference" class="btn" target="_blank" rel="noopener">Continue to registration <span class="arrow">→</span></a>
-      <div class="fine-print">You will leave qirtasia2027.com · Early-bird rate ends 31 December 2026</div>
-    </div>
-  </div>
-</section>
-
-<!-- CANCELLATION & REFUND POLICY -->
-<section class="policy-section">
-  <div class="wrap">
-    <h2>Registration cancellation &amp; refund policy</h2>
-    <div class="policy-body">
-      <ol class="policy-list">
-        <li>Registration cancellation more than 60 working days before the conference: no cancellation fees.</li>
-        <li>Registration cancellation 30–60 working days before the conference: a cancellation fee of 20% of the registration fee will be charged.</li>
-        <li>Registration cancellation less than 30 working days before the conference: no refunds.</li>
-        <li>No refunds after registration closes.</li>
-        <li>No refunds for non-attendance.</li>
-        <li>Refunds will be made in Singapore dollars (SGD).</li>
-        <li>Refunds will be processed after the conference is over.</li>
-        <li>Applications for cancellation of registration must be submitted in writing to the QIRT Asia 2027 Organising Committee at: <a href="mailto:registration@qirtasia2027.com">registration@qirtasia2027.com</a></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="footer-orgs">
-      <div class="footer-org">
-        <span class="org-label">Organised by</span>
-        <img src="../images/logos/NDTSS.png" alt="Nondestructive Testing Society of Singapore (NDTSS)">
-      </div>
-      <div class="footer-org">
-        <span class="org-label">Supported by</span>
-        <img src="../images/logos/ASTAR_Horizontal_Logo_RGB.png" alt="Agency for Science, Technology and Research (A*STAR)">
-      </div>
-      <div class="footer-org">
-        <span class="org-label">Media partner</span>
-        <img src="../images/logos/ndtnet.png" alt="NDT.net">
+        <a href="exhibitors.html">Exhibitors</a>
+        <a href="news.html">News</a>
+        <a href="contacts.html">Contact</a>
+      </nav>
+      <div class="top-cta">
+        <span>Early rate open</span>
       </div>
     </div>
-    <div class="foot-address">
-      <strong>Non-Destructive Testing Society (Singapore)</strong><br>
-      9 Jurong Townhall Road, #02-21, Singapore 609431
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumb"><a class="inline" href="../index.html">Home</a> &nbsp;/&nbsp; Registration</div>
+      <h1>Register for<br>the <em>conference.</em></h1>
+      <p class="lede" style="margin-top: 24px;">Early-bird rates available until 31 December 2026. Registration includes
+        the welcome reception, conference dinner, and lunches &amp; coffee breaks. Accommodation is not included.</p>
     </div>
-    <div class="foot-legal">
-      <span>© 2027 QIRT Asia</span>
-      <a href="../index.html" class="inline">Back to home ↗</a>
+  </section>
+
+  <!-- FEES -->
+  <section class="fees-section">
+    <div class="wrap">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;">
+        <h2 style="font-family: var(--font-display); font-size: 40px; font-weight: 500; letter-spacing: -0.015em;">
+          Conference <em style="font-style:italic;font-weight:400;">fees.</em></h2>
+        <span
+          style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; color: var(--ink-3); text-transform: uppercase;">All
+          prices in USD</span>
+      </div>
+
+      <div style="overflow-x: auto;" class="reveal">
+        <table class="fees-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Deadline</th>
+              <th>USD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-start">
+              <td class="fee-category">Regular — Early Bird</td>
+              <td class="fee-deadline">31 Dec 2026</td>
+              <td class="fee-amount"><span class="ccy">USD</span>650</td>
+            </tr>
+            <tr>
+              <td class="fee-category">Regular — Standard</td>
+              <td class="fee-deadline">15 Feb 2027</td>
+              <td class="fee-amount"><span class="ccy">USD</span>700</td>
+            </tr>
+            <tr>
+              <td class="fee-category">Regular — Late / On-site</td>
+              <td class="fee-deadline">At desk</td>
+              <td class="fee-amount"><span class="ccy">USD</span>900</td>
+            </tr>
+            <tr class="group-start">
+              <td class="fee-category">Student — Early Bird</td>
+              <td class="fee-deadline">31 Dec 2026</td>
+              <td class="fee-amount"><span class="ccy">USD</span>450</td>
+            </tr>
+            <tr>
+              <td class="fee-category">Student — Standard</td>
+              <td class="fee-deadline">15 Feb 2027</td>
+              <td class="fee-amount"><span class="ccy">USD</span>500</td>
+            </tr>
+            <tr class="group-start">
+              <td class="fee-category">Accompanying Person</td>
+              <td class="fee-deadline">31 Dec 2026</td>
+              <td class="fee-amount"><span class="ccy">USD</span>150</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p
+        style="font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--ink-3); margin-top: 24px;">
+        QIRT short course (7 Mar 2027) — USD 300, separate registration required.
+      </p>
     </div>
-  </div>
-</footer>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="form-section" id="register-form"
+    style="background: var(--paper-2); padding: 100px 0; border-top: 1px solid var(--rule);">
+    <div class="wrap">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <span class="eyebrow">Registration</span>
+        <h2
+          style="font-family: var(--font-display); font-size: 48px; font-weight: 500; margin-top: 16px; letter-spacing: -0.015em;">
+          Reserve your <em style="font-style:italic;font-weight:400;">place.</em></h2>
+      </div>
+
+      <div class="reg-cta reveal">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21 7.5 13.5 2 9h7z" />
+          </svg>
+          Securely processed by our conference management partner
+        </span>
+        <h3>Registration &amp; payment<br><em>handled off-site.</em></h3>
+        <p>To keep your payment details safe, registration and payment for QIRT Asia 2027 are handled entirely by our
+          professional conference management partner — this website never collects or stores card information.</p>
+        <a href="https://www.since2027.org/event-details/6th-asian-quantitative-infrared-thermography-conference"
+          class="btn" target="_blank" rel="noopener">Continue to registration <span class="arrow">→</span></a>
+        <div class="fine-print">You will leave qirtasia2027.com · Early-bird rate ends 31 December 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANCELLATION & REFUND POLICY -->
+  <section class="policy-section">
+    <div class="wrap">
+      <h2>Registration cancellation &amp; refund policy</h2>
+      <div class="policy-body">
+        <ol class="policy-list">
+          <li>Registration cancellation more than 60 working days before the conference: no cancellation fees.</li>
+          <li>Registration cancellation 30–60 working days before the conference: a cancellation fee of 20% of the
+            registration fee will be charged.</li>
+          <li>Registration cancellation less than 30 working days before the conference: no refunds.</li>
+          <li>No refunds after registration closes.</li>
+          <li>No refunds for non-attendance.</li>
+          <li>Refunds will be made in Singapore dollars (SGD).</li>
+          <li>Refunds will be processed after the conference is over.</li>
+          <li>Applications for cancellation of registration must be submitted in writing to the QIRT Asia 2027
+            Organising Committee at: <a href="mailto:registration@qirtasia2027.com">registration@qirtasia2027.com</a>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-orgs">
+        <div class="footer-org">
+          <span class="org-label">Organised by</span>
+          <img src="../images/logos/NDTSS.png" alt="Nondestructive Testing Society of Singapore (NDTSS)">
+        </div>
+        <div class="footer-org">
+          <span class="org-label">Supported by</span>
+          <img src="../images/logos/ASTAR_Horizontal_Logo_RGB.png"
+            alt="Agency for Science, Technology and Research (A*STAR)">
+        </div>
+        <div class="footer-org">
+          <span class="org-label">Media partner</span>
+          <img src="../images/logos/ndtnet.png" alt="NDT.net">
+        </div>
+      </div>
+      <div class="foot-address">
+        <strong>Non-Destructive Testing Society (Singapore)</strong><br>
+        9 Jurong Townhall Road, #02-21, Singapore 609431
+      </div>
+      <div class="foot-legal">
+        <span>© 2027 QIRT Asia</span>
+        <a href="../index.html" class="inline">Back to home ↗</a>
+      </div>
+    </div>
+  </footer>
 
 </body>
+
 </html>
